@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SNAP 2026 Revision Hub</title>
+<style>
+:root{--bg:#f1ecfa;--card:#faf7ff;--tx:#2b2540;--mu:#6e6688;--bd:#d9cff0;--ac:#7656c0;--ok:#5b3fa8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+details{font-size:.85rem}summary{cursor:pointer;color:var(--ac);font-weight:600}details ul{margin:6px 0 0;padding-left:18px}details li{margin:5px 0}details a{color:var(--tx)}
+.hot{font-size:.7rem;background:#e4daf8;color:#5b3fa8;border-radius:6px;padding:1px 6px;font-weight:600;vertical-align:middle}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.5rem;margin:0}.sub{color:var(--mu);margin:2px 0 0;font-size:.9rem}
+button,input{font:inherit;color:inherit}
+.tg{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.pt{font-size:.85rem;color:var(--mu)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ctl input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+.ch{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:.9rem}
+.ch.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:6px}
+.res a,.res .x{display:block;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--tx);font-size:.9rem}
+.res .x{border-style:dashed}
+.res b{display:block;color:var(--ac)}.res span{color:var(--mu);font-size:.8rem}
+.res b i{font-style:normal;font-size:.68rem;font-weight:600;background:#e4daf8;color:#5b3fa8;border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+h2{font-size:1.1rem;margin:22px 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.c.d{border-color:var(--ok)}
+.c h3{margin:0;font-size:1rem}
+.tip{font-size:.85rem;color:var(--mu);margin:0}
+.ls{display:flex;flex-wrap:wrap;gap:6px}
+.ls a{font-size:.82rem;text-decoration:none;color:var(--ac);border:1px solid var(--bd);border-radius:8px;padding:5px 9px}
+.ls a.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ls a.u::after{content:" ?";opacity:.7}
+.ck{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;margin-top:auto;padding-top:6px;border-top:1px dashed var(--bd)}
+.ck label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.ft{color:var(--mu);font-size:.8rem;margin:26px 0 8px}
+.em{color:var(--mu);padding:20px;text-align:center}
+mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
+.sc{font-size:.85rem;color:var(--mu);margin:-6px 0 8px;min-height:1.3em}
+.ls .np{display:inline-block;border:1px dashed var(--bd);border-radius:8px;padding:5px 9px;color:var(--mu);font-size:.78rem}
+.new{font:600 .7rem system-ui,sans-serif;background:var(--ac);color:#fff;border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:8px}
+.emv{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:12px}
+.emv .res{margin:0}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.st div{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.st b{display:block;font-size:1.15rem;color:var(--ac)}.st span{font-size:.78rem;color:var(--mu)}
+.nt{font-size:.85rem;margin:0;padding:10px 12px;border-radius:10px;border-left:4px solid var(--ac);background:var(--bg)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tags span{font-size:.72rem;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:1px 6px;color:var(--mu)}
+details ul.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px;list-style:none;padding:0;margin:8px 0}
+.pr li{background:var(--bg);border-radius:8px;padding:6px 9px;margin:0}
+.sid{font-family:ui-monospace,Consolas,monospace;font-size:.72rem;color:var(--mu)}
+</style></head><body><div class="w">
+<header><div><h1>SNAP 2026 Revision Hub</h1><p class="sub">Topic-wise: concept, practice, SNAP set, timed test, PYQ</p></div>
+</header>
+<div class="bar"><i id="pb"></i></div><div class="pt" id="pt"></div>
+<div class="ctl"><input id="q" type="search" autocomplete="off" placeholder="Search topics, PYQs, tags (e.g. DI, blood, 2024, bystander)  ·  press /"><div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+<div class="sc" id="sc" aria-live="polite"></div>
+<h2 id="h-res">Master resources</h2>
+<div class="res" id="res"></div>
+<h2 id="h-res2">Previous papers &amp; analysis</h2>
+<div class="res" id="res2"></div>
+<div id="out"></div>
+<p class="ft">Flow for each topic: 1) Learn the concept, 2) 15-20 IndiaBIX questions, 3) SNAP-tagged set, 4) timed test, 5) PYQ check. Links marked "?" are unverified, so open them once and tell me if one is dead. PYQ lists point to the exact question pages. Apti4All 2023 questions are memory-based; SnapKing and Zollege are third-party archives, not official Symbiosis papers. No verified Inference-type PYQ was found. Entries starting with “All” open every Apti4All PYQ for that chapter or section. Ethics, Morality &amp; Values (EMV) is new in SNAP 2026, so it has no historical PYQs; every EMV question source is labelled Official, Publisher sample or Practice mock. The 15 EMV topics follow CATKing's topic map, not an official syllabus.</p>
+</div>
+<script>
+var IB=function(p){return"https://www.indiabix.com/"+p},
+TC=function(p){return"https://targetcampus.com/mba/omet/logical-reasoning/"+p+"/?exam=snap"},
+PB="https://prepalot.in/practice/snap/analytical-and-logical-reasoning/",
+PY="https://previousyearquestions.app/snap/topics";
+function GS(n){return"https://www.google.com/search?q="+encodeURIComponent("SNAP previous year questions "+n)}
+var A24="https://www.apti4all.com/cat-mba/previous-year-papers/snap/snap-2024-alr-slot-1",AT="https://www.apti4all.com/cat-mba/topic-wise-preparation/lrdi/snap/",SK="https://snapking.in/",ZP="https://static.zollege.in/public/image/SNAP_2020_Question_Paper_with_Solutions_PDF_CD2_e98ce955712029cd8c22a86f5da77ccc.pdf";
+var P={
+"Number & Letter Series":[["2023 Q1: 1, 2, 4, 7, 11, 16, 22, __",AT+"lr-series"],["2023 Q3: 24, 34, 36, 51, 48, 68, 60, 85, 70, 102 (wrong term)",AT+"lr-series"],["2023 Q4: 1, 3, 7, 13, 21, 31, __",AT+"lr-series"],["2024 Q1: 4, 18, 48, 100, 180, 295 (wrong term)",A24],["2024 Q2: 5, 8, 10, 16, 20, 32, ?",A24],["2023 Alphabet Q4: BENP, ACNO, __, EG83, ILVX, IKUW",SK+"snap-2023-logic-actual-questions-slot-3/"],["2020 Q41 Alphanumeric: A15, B10, __, D3 (PDF p.38)",ZP+"#page=38"]],
+"Coding-Decoding":[["2023 Q1: If 924 is 94², what is 752?",AT+"lr-coding-decoding"],["2023 Q2: BOSS = 8055, ZEBRAS = 238945; code LEETS",AT+"lr-coding-decoding"],["2024 Q10: DANGER → RDEAGN; code PARALLEL",A24],["2024 Q19: Code for “good trip always interesting”",A24],["2020 Q2: TERMINATION, consonants back, vowels forward",SK+"coding-decoding-snap-2020/"]],
+"Seating Arrangement & Ranking":[["2021 Q1: 12 people in two parallel rows, Q’s position w.r.t. L",SK+"puzzles-snap-2021/"],["2021 Q2: Same set, which pairs sit next to each other",SK+"puzzles-snap-2021/"],["2024 Q7-Q9: Seven laptop brands over seven days",A24]],
+"Puzzles & Games":[["2022 Q1: Eight houses in a line, find incorrect statement",SK+"puzzles-in-snap-2022/"],["2021 Q1-Q2: Two rows, twelve people, opposite directions",SK+"puzzles-snap-2021/"],["2024 Q7-Q9: Scheduling, seven laptop brands",A24],["2020 Q43: Number matrix with 17, 13, 19 (PDF p.39)",ZP+"#page=39"]],
+"Blood Relations":[["2023 Q1: Suresh, Mahesh, Ramesh, Paresh: Paresh to Ramesh",AT+"lr-blood-relation"],["2021 Q1: Ankit and Shruti, “his father is the only son of my grandfather”",SK+"blood-relationship-snap-2021/"],["2021 Q3: Seven members, four adults and three children",SK+"blood-relationship-snap-2021/"],["2021 Q4-Q5: Coded relations P#Q, P+Q, P−Q, P*Q",SK+"blood-relationship-snap-2021/"],["2024 Q11: Rohit is son of Rajesh’s father’s brother",A24],["2024 Q12: Photograph, sister’s husband and mother-in-law",A24]],
+"Direction Sense":[["2020 Q42: Facing North, right, right, left, 90° left; final direction (PDF p.39)",ZP+"#page=39"],["2020 Q54: 10 km East of Pune, two right turns (PDF p.51)",ZP+"#page=51"]],
+"Clocks":[["2022 Q1: Angle between hands at 4:20",SK+"clocks-calendar-in-snap-2022-exam/"],["2022 Q2: Angle between hands at 3:40",SK+"clocks-calendar-in-snap-2022-exam/"],["2023 Q1: Angle ratio at 6:00, 18:00, 12:00",AT+"lr-clocks"],["2024 Q13: Hands coincide between 4 and 5",A24],["2024 Q15: Watch gains 7 seconds in 4 minutes, time at 11 PM",A24]],
+"Calendars":[["2022 Q4: 1 Jan 2006 Sunday, day on 1 Jan 2010",SK+"clocks-calendar-in-snap-2022-exam/"],["2022 Q5: Day on 28 May 2006",SK+"clocks-calendar-in-snap-2022-exam/"],["2023 Q1: 5 Aug 2005 Saturday, day on 3 Aug 2004",AT+"lr-calendar"],["2023 Q2: 1 April first Wednesday, date of 11th Wednesday",AT+"lr-calendar"],["2024 Q14: 1 July 1977 Friday, day on 1 July 1970",A24]],
+"Syllogisms":[["2022 Q1: Some actors are singers; all singers are dancers",SK+"syllogism-deductions-in-snap-2022/"],["2022 Q2: Actors and musicians, valid conclusions",SK+"syllogism-deductions-in-snap-2022/"],["2020 Q4-Q5: Apple, plum, orange, mango, animal statements",SK+"syllogism-deductions-snap-2020/"],["2024 Q4: Some letters are pins; some keys are eyes",A24],["2024 Q5: Pins, boards, boxes, white objects",A24]],
+"Assumptions & Inferences":[["2022: Programmer on one-year probation, implicit assumptions",SK+"critical-reasoning-in-snap-2022-questions/"],["2024 Q20: RBI flexible inflation targeting, assumptions",A24]],
+"Conclusions & Arguments":[["2022: Cricket match, 200 runs, 160 by spinners",SK+"critical-reasoning-in-snap-2022-questions/"]],
+"Cause & Effect, Courses of Action":[["2024 Q21: School picnic injuries, probable cause",A24],["2022: Petrol prices unchanged, crude oil rises",SK+"critical-reasoning-in-snap-2022-questions/"],["2022: Fees reduced after parents’ agitation",SK+"critical-reasoning-in-snap-2022-questions/"],["2024 Q24: Medical research and medicine patent ban",A24],["2024 Q25: Omicron spreads, lockdown considered",A24]]
+};
+var PYP="https://www.apti4all.com/cat-mba/previous-year-papers/snap/",QT="https://www.apti4all.com/cat-mba/topic-wise-preparation/qa/snap/";
+var GE=[["SNAP 2024 GE paper",PYP+"snap-2024-ge-slot-1"],["SNAP 2022 GE paper",PYP+"snap-2022-ge-slot-1"],["All SNAP GE papers (2006-2024)",PYP+"ge-pyqs"]];
+var X={
+"Number & Letter Series":[["All Series PYQs, Apti4All (6 questions)",AT+"lr-series"]],
+"Coding-Decoding":[["All Coding-Decoding PYQs, Apti4All",AT+"lr-coding-decoding"]],
+"Blood Relations":[["All Blood Relation PYQs, Apti4All",AT+"lr-blood-relation"]],
+"Clocks":[["All Clock PYQs, Apti4All",AT+"lr-clocks"]],
+"Calendars":[["All Calendar PYQs, Apti4All",AT+"lr-calendar"]],
+"Venn Diagrams":[["All Venn Diagram PYQs, Apti4All",AT+"lr-venn-diagram"]],
+"Critical Reasoning":[["2024 Q20, Q21, Q24, Q25: assumption and cause-effect set",A24],["2022 critical reasoning questions",SK+"critical-reasoning-in-snap-2022-questions/"]],
+"Analogies & Classification":[["All SNAP ALR papers, 2006-2024 (look for analogy questions)",PYP+"alr-pyqs"]],
+"Data Sufficiency & Cubes/Dice":[["All SNAP ALR papers (2006-2024)",PYP+"alr-pyqs"],["All SNAP QADI papers (Data Sufficiency)",PYP+"qadi-pyqs"]],
+"Input-Output, Inequalities, Truth-tellers":[["All SNAP ALR papers (2006-2024)",PYP+"alr-pyqs"],["SNAP 2024 ALR paper",A24]],
+"Synonyms":GE,"Antonyms":GE,"Spotting Errors":GE,"Sentence Correction & Ordering":GE,"Idioms & One-word Substitutes":GE,"Reading Comprehension & Cloze":GE,
+"Percentages, Profit & Loss":[["All Percentage PYQs, Apti4All",QT+"arithmetic-percentage"],["All Profit & Loss PYQs, Apti4All (5)",QT+"arithmetic-profit-loss"]],
+"Ratio, Average, Mixtures":[["All Ratio & Proportion PYQs (4)",QT+"arithmetic-ratio-proportion-variation"],["All Average PYQs (4)",QT+"arithmetic-average"],["All Mixture & Alligation PYQs",QT+"arithmetic-mixture-alligation-removal-replacement"]],
+"Time, Speed, Work":[["All Time & Work PYQs",QT+"arithmetic-time-work"],["All Time, Speed & Distance PYQs",QT+"arithmetic-time-speed-distance"]],
+"Interest (SI & CI)":[["All Simple & Compound Interest PYQs (3)",QT+"arithmetic-simple-compound-interest"]],
+"Data Interpretation":[["All Charts & Tables PYQs, Apti4All",AT+"di-tables-graphs"],["All SNAP QADI papers (2006-2024)",PYP+"qadi-pyqs"]],
+"Algebra & Number Theory":[["Linear Equations PYQs (5)",QT+"algebra-simple-equations"],["Number Theory PYQs (4)",QT+"algebra-number-theory"],["Logarithms PYQs (3)",QT+"algebra-logarithms"],["Progressions PYQs (3)",QT+"algebra-progressions"]],
+"Geometry & Trigonometry":[["Trigonometry PYQs (5)",QT+"geometry-trigonometry"],["Quadrilaterals & Polygons PYQs (2)",QT+"geometry-quadrilaterals-polygons"]],
+"Permutation, Combination & Probability":[["Permutation & Combination PYQs (3)",QT+"modern-math-permutation-combination"],["Probability PYQs (3)",QT+"modern-math-probability"]]
+};
+for(var k in X)P[k]=(P[k]||[]).concat(X[k]);
+var OPEN={};
+/* collapsible block; remembers manual open/close, auto-opens when the search matches inside it */
+function det(key,sum,body,auto,def){var o=(TOK.length&&auto)||(key in OPEN?OPEN[key]:!!def);return'<details data-o="'+key+'"'+(o?" open":"")+'><summary>'+sum+'</summary>'+body+'</details>'}
+function PQ(n,i){var a=P[n];if(!a)return"";return det("p"+i,"PYQs ("+a.length+")",'<ul>'+a.map(function(x){return'<li><a href="'+x[1]+'" target="_blank" rel="noopener">'+hl(x[0])+'</a></li>'}).join("")+'</ul>',a.some(function(x){return any(x[0])}))}
+var HOT=["Number & Letter Series","Coding-Decoding","Seating Arrangement & Ranking","Puzzles & Games","Blood Relations","Clocks","Syllogisms","Critical Reasoning"];
+var R="Analytical & Logical Reasoning",V="Verbal Ability (English)",Q="Quant & Data Interpretation",E="Ethics, Morality & Values";
+var RES=[["IndiaBIX","General aptitude practice",IB("")],
+["TargetCampus SNAP","20 SNAP-tagged questions per chapter","https://targetcampus.com/mba/omet/snap/"],
+["Prepalot","Custom timed topic tests","https://prepalot.in/practice/snap/"],
+["PYQ Explorer","Topic-wise SNAP mock questions",PY],
+["Apti4All","SNAP previous year papers","https://www.apti4all.com/cat-mba/previous-year-papers/snap"],
+["Zollege","SNAP practice papers","https://zollege.in/exams/snap/practice-papers"]];
+var T=[
+[R,"Number & Letter Series","Look for differences, squares, cubes, alternating patterns. Letters: convert to numbers 1-26.",[["IndiaBIX Number",IB("logical-reasoning/number-series/")],["IndiaBIX Letter",IB("logical-reasoning/letter-and-symbol-series/")],["SNAP Number",TC("number-series")],["SNAP Letter",TC("letter-series")]]],
+[R,"Coding-Decoding","Write letter positions (A=1...Z=26) once and spot shifts, reversals, opposites.",[["SNAP set",TC("coding-decoding")],["IndiaBIX Artificial Language",IB("logical-reasoning/artificial-language/")]]],
+[R,"Seating Arrangement & Ranking","Draw the layout first. Place fixed facts, then use negatives to eliminate.",[["IndiaBIX",IB("verbal-reasoning/seating-arrangement/")],["IndiaBIX Intro",IB("verbal-reasoning/seating-arrangement/introduction")],["SNAP Seating",TC("seating-arrangement")],["SNAP Ranking",TC("ranking-and-order")]]],
+[R,"Puzzles & Games","Make a table of people vs attributes. Do certain cases before conditional ones.",[["IndiaBIX Puzzles",IB("puzzles/logical-puzzles/")],["IndiaBIX Games",IB("logical-reasoning/logical-games/")],["SNAP Selection",TC("selection-puzzles")]]],
+[R,"Blood Relations","Build a family tree with gender symbols. Break long chains into small steps.",[["IndiaBIX",IB("verbal-reasoning/blood-relation-test/")],["IndiaBIX Intro",IB("verbal-reasoning/blood-relation-test/introduction")],["SNAP set",TC("blood-relations")],["Cracku solved","https://cracku.in/snap-blood-relations-questions-2026"]]],
+[R,"Direction Sense","Sketch with N up. Track net displacement, use Pythagoras for the final distance.",[["IndiaBIX",IB("verbal-reasoning/direction-sense-test/")],["IndiaBIX Intro",IB("verbal-reasoning/direction-sense-test/introduction")],["SNAP set",TC("direction-sense")]]],
+[R,"Clocks","Hands angle = |30H - 5.5M|. Hands overlap 11 times in 12 hours.",[["IndiaBIX",IB("aptitude/clock/")],["SNAP set",TC("clocks")]]],
+[R,"Calendars","Odd days: century 0,5,3,1 cycle (400 years = 0 odd days). Leap year = 2 odd days.",[["IndiaBIX",IB("aptitude/calendar/")],["SNAP set",TC("calendars")]]],
+[R,"Syllogisms","Draw Venn diagrams. Check the possibility-based conclusions too.",[["IndiaBIX",IB("verbal-reasoning/syllogism/")],["IndiaBIX Venn Intro",IB("verbal-reasoning/syllogism/introduction")],["SNAP set",TC("syllogisms")],["Logical Deduction",IB("logical-reasoning/logical-deduction/")]]],
+[R,"Assumptions & Inferences","An assumption is unstated but needed. An inference is probable, not certain.",[["IndiaBIX Assumption",IB("logical-reasoning/statement-and-assumption/")],["SNAP Statement Reasoning",TC("statement-based-reasoning")]]],
+[R,"Conclusions & Arguments","Accept only what follows from the statement alone. Strong argument = relevant and specific.",[["IndiaBIX Conclusion",IB("logical-reasoning/statement-and-conclusion/")],["IndiaBIX Argument",IB("logical-reasoning/statement-and-argument/")]]],
+[R,"Cause & Effect, Courses of Action","Separate cause, effect, and independent causes. Actions must be practical and address the problem.",[["IndiaBIX Cause",IB("logical-reasoning/cause-and-effect/")],["IndiaBIX Action",IB("logical-reasoning/course-of-action/")]]],
+[R,"Critical Reasoning","Find the conclusion first, then strengthen/weaken/assumption questions become easy.",[["SNAP set",TC("critical-reasoning")]]],
+[R,"Analogies & Classification","Name the relationship in one sentence before checking options.",[["IndiaBIX Analogies",IB("logical-reasoning/analogies/")],["IndiaBIX Odd One Out",IB("logical-reasoning/verbal-classification/")]]],
+[R,"Venn Diagrams","Overlaps first, then single regions. Use set formulas for counts.",[["IndiaBIX",IB("verbal-reasoning/venn-diagrams/")]]],
+[R,"Data Sufficiency & Cubes/Dice","DS: judge each statement alone, then together. Dice: opposite faces never touch.",[["IndiaBIX DS",IB("verbal-reasoning/data-sufficiency/")],["IndiaBIX Dice",IB("verbal-reasoning/dice/")]]],
+[R,"Input-Output, Inequalities, Truth-tellers","Practise via Prepalot: select these subtopics and set a timer.",[["Prepalot selector",PB]]],
+[V,"Synonyms","Learn words in context, not lists. Note root words and prefixes.",[["IndiaBIX",IB("verbal-ability/synonyms")]]],
+[V,"Antonyms","Check the tone (positive/negative) first, then flip.",[["IndiaBIX",IB("verbal-ability/antonyms"),1]]],
+[V,"Spotting Errors","Check subject-verb agreement, tenses, articles, prepositions in that order.",[["IndiaBIX",IB("verbal-ability/spotting-errors"),1]]],
+[V,"Sentence Correction & Ordering","Read aloud in your head. For ordering, find the opening sentence and linkers.",[["IndiaBIX Correction",IB("verbal-ability/sentence-correction"),1],["IndiaBIX Ordering",IB("verbal-ability/ordering-of-sentences"),1]]],
+[V,"Idioms & One-word Substitutes","Revise a small set daily and make your own example sentences.",[["IndiaBIX Idioms",IB("verbal-ability/idioms-and-phrases"),1],["IndiaBIX One Word",IB("verbal-ability/one-word-substitutes"),1]]],
+[V,"Reading Comprehension & Cloze","Skim the questions, read the passage once, answer from the text only.",[["IndiaBIX Comprehension",IB("verbal-ability/comprehension"),1],["IndiaBIX Cloze",IB("verbal-ability/closet-test"),1]]],
+[Q,"Percentages, Profit & Loss","Convert percentages to fractions (1/8 = 12.5%). Use multipliers.",[["IndiaBIX Percentage",IB("aptitude/percentage"),1],["IndiaBIX Profit & Loss",IB("aptitude/profit-and-loss"),1]]],
+[Q,"Ratio, Average, Mixtures","Use alligation for mixtures and weighted averages.",[["IndiaBIX Ratio",IB("aptitude/ratio-and-proportion"),1],["IndiaBIX Average",IB("aptitude/average"),1]]],
+[Q,"Time, Speed, Work","Work = rate x time. Use LCM of days as total work.",[["IndiaBIX Work",IB("aptitude/time-and-work"),1],["IndiaBIX Trains",IB("aptitude/problems-on-trains"),1]]],
+[Q,"Interest (SI & CI)","CI difference for 2 years = P(r/100)^2.",[["IndiaBIX SI",IB("aptitude/simple-interest"),1],["IndiaBIX CI",IB("aptitude/compound-interest"),1]]],
+[Q,"Data Interpretation","Estimate, do not calculate fully. Compare ratios using approximation.",[["IndiaBIX Tables",IB("data-interpretation/table-charts"),1],["IndiaBIX Bar",IB("data-interpretation/bar-charts"),1],["IndiaBIX Pie",IB("data-interpretation/pie-charts"),1]]]
+];
+T.push([Q,"Algebra & Number Theory","Linear equations, number theory, logs and progressions are repeat scorers in SNAP Quant.",[]],[Q,"Geometry & Trigonometry","Learn standard identities and heights-distances setups. Trigonometry has been asked often.",[]],[Q,"Permutation, Combination & Probability","Decide order matters or not first. Probability = favourable / total.",[]]);
+/* ---------- Ethics, Morality & Values (new in SNAP 2026) ---------- */
+var EMV_GUIDE="https://catking.in/snap-exam-explained",
+EMV_SAMPLES="https://www.careers360.com/mba/articles/snap-2026-ethics-morality-values-emv-questions",
+EMV_NOTES="https://www.careers360.com/mba/download/sample-papers/snap-2026-ethics-morality-values-notes",
+EMV_PRACTICE="https://prepalot.in/practice/snap/ethics-morality-and-values/",
+EMV_MOCKS="https://cetking.com/snap/emv",
+EMV_OFFICIAL="https://www.snaptest.org/snap-emv-mock";
+/* Careers360 sample set. The publisher numbers two different samples "Q5", so internal IDs stay unique. */
+var EMV_Q={
+"emv-sample-01":["Q1","Accidentally receiving a confidential document","Confidentiality"],
+"emv-sample-02":["Q2","Examination software reveals an answer","Integrity and fairness"],
+"emv-sample-03":["Q3","Correcting an employee's honest mistake","Accountability"],
+"emv-sample-04":["Q4","Supplier offers an expensive gift","Conflict of interest"],
+"emv-sample-05a":["Q5","A manager receives credit for another person's work","Fairness and recognition"],
+"emv-sample-05b":["Q5 (2nd)","A counsellor is asked to reveal private student information","Privacy and consent"],
+"emv-sample-06":["Q6","Two patients need one scarce treatment unit","Impartial resource allocation"],
+"emv-sample-07":["Q7","Emissions excluded from a sustainability report","CSR and transparency"],
+"emv-sample-08":["Q8","Witnessing humiliating remarks: intervene or not","Moral courage and bystander effect"],
+"emv-sample-09":["Q9","AI recruitment software produces biased rankings","Digital ethics and algorithmic fairness"],
+"emv-sample-10":["Q10","Correcting an error in a report a client relies on","Integrity and conflicting obligations"]};
+/* [title, what to cover, tags (incl. concepts reported from Mock Test 2), sample IDs] */
+var EMV_TOPICS=[
+["Ethics, Morality, Values & Law","Separate ethical principles, personal morals, values and legal duties. Legal is not always ethical.",["Ethical vs legal compliance","Examination integrity"],["emv-sample-02"]],
+["Ethical Frameworks","Utilitarianism (consequences), duty-based, rights-based and virtue ethics. Compare consequences with duties.",["Consequences vs duties","Short vs long term"],[]],
+["Corporate Ethics","Governance, transparency, fraud, corporate accountability and responsible management.",["Ethical leadership","Accountability","Conflict of interest"],["emv-sample-04"]],
+["Workplace Values & Behavioural Ethics","Professional conduct, integrity, honest mistakes, fair recognition and employee treatment.",["Moral courage","Professional responsibility","Accountability"],["emv-sample-03","emv-sample-05a"]],
+["Market & Consumer Ethics","Consumer rights, misleading advertising, fair pricing, price transparency and customer welfare.",["Consumer protection","Fair advertising"],[]],
+["Sustainability & CSR","Environmental duties, emissions disclosure, sustainability reports, CSR, ESG and responsible business.",["ESG","Transparent disclosure"],["emv-sample-07"]],
+["Natural Justice & Fairness","Equality, impartiality, due process, fair selection and non-discrimination.",["Equality vs equity","Fair selection","Scarce resource allocation","Impartial judgement"],["emv-sample-06"]],
+["Behavioural Ethics","Personal bias, group pressure, ethical blind spots and the bystander effect.",["Bystander effect","Moral courage","Bias"],["emv-sample-08"]],
+["Personal vs Professional Morality","Personal loyalty and friendships versus professional responsibility and competing duties.",["Honesty vs loyalty","Public interest","Gifts and nepotism"],[]],
+["Truth, Lies & Deception","Honesty, fraud, misrepresentation, falsified reports and disclosure.",["Truth over targets","Integrity under conflicting obligation"],["emv-sample-10"]],
+["Freedom, Rights & Responsibility","Privacy, consent, confidentiality, human rights and duties.",["Privacy and consent","Confidentiality","Data protection"],["emv-sample-01","emv-sample-05b"]],
+["Society, Culture, Tolerance & Diversity","Inclusion, respect, dignity, equality and cultural differences.",["Inclusion","Dignity"],[]],
+["Civic Duty","Social responsibility, public interest, examination fairness and responsible citizenship.",["Public interest","Citizenship"],[]],
+["Digital Ethics","Data privacy, AI bias, algorithmic discrimination, online conduct and security.",["AI bias","Algorithmic fairness","Emerging technology"],["emv-sample-09"]],
+["Ethical Dilemmas & Decision Making","Weigh stakeholders, competing duties and consequences, then pick the most responsible action.",["Conflicting obligations","Action / Policy / Ranking"],[]]];
+EMV_TOPICS.forEach(function(x){T.push([E,x[0],x[1],[["Sample Qs",EMV_SAMPLES],["Topic practice",EMV_PRACTICE],["15-topic guide",EMV_GUIDE],["6 free mocks",EMV_MOCKS]],{tags:x[2],q:x[3]}])});
+/* [name, description, link or null, source label] */
+var EMV_RES=[["Official SNAP EMV Mock","Official instructions; mock held 7 Oct 2026",EMV_OFFICIAL,"Official"],
+["Official Question Bank","Emailed 8 Oct 2026 to eligible candidates. Check your registered inbox",null,"Candidate only"],
+["Careers360 EMV Questions","Sample scenarios, answers and explanations",EMV_SAMPLES,"Publisher sample"],
+["Careers360 EMV Notes","Downloadable notes (may need login)",EMV_NOTES,"Notes"],
+["Prepalot EMV Practice","Pick 5/10/15/20 questions by skill, with explanations",EMV_PRACTICE,"Practice"],
+["Cetking EMV Mocks","6 free mocks × 10 questions (3 medium, 3 hard)",EMV_MOCKS,"Practice mock"],
+["CATKing EMV Guide","15 topics, decision rules and question PDF (sign-up for PDF)",EMV_GUIDE,"Guide"]];
+var EMV_PRIN=[["1. Truth over targets","Never hide facts to meet targets"],["2. Documented communication","Use proper reporting channels"],["3. No harmless compromise","Don't knowingly falsify information"],["4. Motive vs outcome","Consider both intentions and effects"],["5. Public interest","Protect vulnerable people"],["6. Objectivity","Avoid personal bias"],["7. Accountability","Take responsibility for your actions"],["8. Governance & legality","Respect rules, rights and procedures"],["9. Tactical vs ethical","Separate business strategy from moral duty"],["10. Proportionality & due process","Avoid unnecessarily extreme reactions"]];
+var EMV_FMT=[["Action-based","Pick the best response to a situation (What should the manager do?)"],["Policy-based","Pick the right principle or organisational response"],["Ranking-based","Prioritise people, duties or competing needs"],["Identify the violation","Which ethical rule is broken?"],["Conflict of interest","Spot the hidden personal gain"],["Correct principle","Name the ethical principle at stake"],["Fair & impartial decision","Choose the least biased option"],["Ethical vs legal","Legal compliance is not the same as ethics"],["Short vs long term","Weigh consequences over time"],["Best course of action","Practical, proportionate, responsible"],["Stakeholder response","Most responsible response to all parties"]];
+var EMV_CON=[["Moral courage & professional responsibility","Speaking up, doing the right thing"],["Conflict of interest & impartial judgement","Gifts, nepotism, personal gain"],["Equality, equity & fair selection","Equal opportunity, fair recruitment"],["Ethical leadership & accountability","Owning outcomes, transparent leadership"],["Privacy, consent & professional ethics","Confidentiality and data protection"],["Ethical allocation of scarce resources","Fair prioritisation and distribution"],["Honesty, loyalty & public interest","Professional loyalty versus truth"],["Moral responsibility & bystander effect","Intervening when misconduct occurs"],["Ethics of emerging technology","AI bias, data use, algorithmic fairness"],["Integrity under conflicting obligation","Competing duties and difficult decisions"]];
+var EMV_STATS='<div class="st"><div><b>10</b><span>Questions</span></div><div><b>10</b><span>Marks</span></div><div><b>+1</b><span>Correct answer</span></div><div><b>−0.25</b><span>Wrong answer</span></div><div><b>4</b><span>Options per MCQ</span></div><div><b>16.67%</b><span>Share of paper</span></div></div>'+
+'<p class="nt"><b>Timing:</b> 60 minutes for the whole SNAP paper. There is no separate EMV timer; the 10-minute limit applied only to the standalone official EMV mock.</p>'+
+'<p class="nt"><b>No historical PYQs:</b> EMV was introduced in SNAP 2026, so no 2025-or-earlier SNAP EMV questions exist. Each source below is labelled Official, Publisher sample or Practice mock. The 15 topics follow CATKing\'s map; the official SNAP site has not published a chapter-wise EMV syllabus.</p>'+
+'<p class="nt"><b>Official question bank (candidate only):</b> Candidates who paid by 5 Oct 2026, 11:59 PM were eligible for the official EMV mock (7 Oct) and the question bank email (8 Oct). Search the registered email, including Spam and Promotions, for “SNAP EMV Question Bank”. It is not a public download.</p>';
+var EMV_STATS_TXT="emv pattern questions marks correct wrong negative marking mcq options share paper timing time minutes timer no historical pyqs official question bank email candidate spam promotions syllabus";
+
+/* ---------- Search ---------- */
+var SA={};SA[R]="lr alr reasoning logical";SA[V]="va english verbal ge grammar";SA[Q]="qa qadi quant quantitative maths math";SA[E]="emv ethics ethical morality moral values new 2026";
+var AL={"Data Interpretation":"di charts graphs tables","Interest (SI & CI)":"si ci simple compound","Reading Comprehension & Cloze":"rc passage","Permutation, Combination & Probability":"pnc pc permutations combinations","Time, Speed, Work":"tsd tw distance trains","Data Sufficiency & Cubes/Dice":"ds","Critical Reasoning":"cr strengthen weaken","Percentages, Profit & Loss":"pl percent discount","Ratio, Average, Mixtures":"alligation proportion averages","Sentence Correction & Ordering":"para jumbles parajumbles grammar","Idioms & One-word Substitutes":"phrases ows vocabulary","Synonyms":"vocabulary","Antonyms":"vocabulary opposites","Geometry & Trigonometry":"trig mensuration","Algebra & Number Theory":"logs equations progressions ap gp","Blood Relations":"family tree","Direction Sense":"directions","Seating Arrangement & Ranking":"circular linear","Number & Letter Series":"sequence alphabet missing","Syllogisms":"venn","Venn Diagrams":"sets","Digital Ethics":"ai artificial intelligence technology","Ethical Dilemmas & Decision Making":"dilemma"};
+var TOK=[];
+function norm(s){return" "+String(s).toLowerCase().replace(/&/g,"").replace(/[^a-z0-9]+/g," ")+" "}
+/* short tokens (1-2 chars, e.g. DI, SI) must be whole words; longer ones match word starts, 4+ chars anywhere */
+function tm(h,t){return t.length<3?h.indexOf(" "+t+" ")>=0:h.indexOf(" "+t)>=0||(t.length>3&&h.indexOf(t)>=0)}
+function hit(s){if(!TOK.length)return true;var h=norm(s);return TOK.every(function(t){return tm(h,t)})}
+function any(s){if(!TOK.length)return false;var h=norm(s);return TOK.some(function(t){return tm(h,t)})}
+function hl(s){s=String(s);if(!TOK.length)return esc(s);var re=new RegExp(TOK.map(function(t){return t.length<3?"\\b"+t+"\\b":t.length<4?"\\b"+t:t}).join("|"),"gi"),o="",l=0,m;while((m=re.exec(s))){if(!m[0].length){re.lastIndex++;continue}o+=esc(s.slice(l,m.index))+"<mark>"+esc(m[0])+"</mark>";l=m.index+m[0].length}return o+esc(s.slice(l))}
+function hay(t){var m=t[4]||{};return[t[0],SA[t[0]],t[1],AL[t[1]]||"",t[2],t[3].map(function(l){return l[0]}).join(" "),(P[t[1]]||[]).map(function(x){return x[0]}).join(" "),(m.tags||[]).join(" "),(m.q||[]).map(function(id){return id+" "+EMV_Q[id].join(" ")}).join(" ")].join(" ")}
+var HAY=T.map(function(t){return norm(hay(t))});
+function match(i){return TOK.every(function(w){return tm(HAY[i],w)})}
+
+var K="snap_hub_v1",S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+var sec="All",qs="";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+var LB={All:"All"};LB[R]="Reasoning";LB[V]="Verbal";LB[Q]="Quant";LB[E]="EMV";
+["All",R,V,Q,E].forEach(function(s){var b=document.createElement("button");b.className="ch";b.textContent=LB[s];b.title=s;b.onclick=function(){sec=s;render()};b.dataset.s=s;$("chips").appendChild(b)});
+function resHTML(list){return list.filter(function(r){return hit(r[0]+" "+r[1]+" "+(r[3]||""))}).map(function(r){var in_='<b>'+hl(r[0])+(r[3]?'<i>'+esc(r[3])+'</i>':'')+'</b><span>'+hl(r[1])+'</span>';return r[2]?'<a href="'+r[2]+'" target="_blank" rel="noopener">'+in_+'</a>':'<div class="x">'+in_+'</div>'}).join("")}
+var RES2=[["Cracku SNAP papers","Year-wise PDFs to download","https://cracku.in/snap-previous-papers/"],
+["MBAUniverse PYQ","Solved papers + 2024 vs 2025 topic count","https://www.mbauniverse.com/snap/previous-question-papers"],
+["Cracku LR tricks","Reasoning PYQ pattern by year","https://cracku.in/snap-logical-reasoning-tricks/"],
+["Cracku LR strategy 2026","Topic weightage + day-wise plan","https://cracku.in/snap-2026-logical-reasoning-preparation-strategy/"],
+["Careers360 SNAP 2024 Test 2","Paper with solutions","https://bschool.careers360.com/articles/snap-2024-test-2-question-paper-download-with-solutions"],
+["SnapKing SNAP 2020","Paper with solutions, topic-wise","https://snapking.in/snap-2020-question-paper-with-solutions/"],
+["PW SNAP PYQ","Year-wise analysis","https://www.pw.live/mba/exams/snap-previous-year-papers"]];
+var STEPS=["Concept","Practice","PYQ"],STEPS_E=["Concept","Samples","Mock"];
+function card(t,i){
+ var isE=t[0]===E,m=t[4]||{},all=[0,1,2].every(function(j){return S[i+"_"+j]});
+ var pyq=P[t[1]]?"":isE?'<span class="np">No historical SNAP PYQs (new in 2026)</span>':'<a class="p" href="'+GS(t[1])+'" target="_blank" rel="noopener">PYQs (search)</a>';
+ var tags=m.tags&&m.tags.length?'<div class="tags">'+m.tags.map(function(x){return'<span>'+hl(x)+'</span>'}).join("")+'</div>':"";
+ var sq=m.q&&m.q.length?det("s"+i,"Sample scenarios ("+m.q.length+")",'<ul>'+m.q.map(function(id){var x=EMV_Q[id];return'<li><a href="'+EMV_SAMPLES+'" target="_blank" rel="noopener">'+hl(x[0]+": "+x[1])+'</a><br><span class="sid">'+hl(id)+' · '+hl(x[2])+'</span></li>'}).join("")+'</ul><p class="tip">Careers360 publisher samples, not SNAP PYQs.</p>',m.q.some(function(id){return any(id+" "+EMV_Q[id].join(" "))})):"";
+ return'<div class="c'+(all?" d":"")+'"><h3>'+hl(t[1])+(HOT.indexOf(t[1])>=0?' <small class="hot">Often asked</small>':'')+'</h3><p class="tip">'+hl(t[2])+'</p>'+tags+'<div class="ls">'+
+  t[3].map(function(l){return'<a href="'+l[1]+'" target="_blank" rel="noopener"'+(l[2]?' class="u"':'')+'>'+hl(l[0])+'</a>'}).join("")+pyq+'</div>'+PQ(t[1],i)+sq+'<div class="ck">'+
+  (isE?STEPS_E:STEPS).map(function(n,j){return'<label><input type="checkbox" data-k="'+i+"_"+j+'"'+(S[i+"_"+j]?" checked":"")+'>'+n+'</label>'}).join("")+'</div></div>';
+}
+function emvPanel(){
+ var li=function(a){return a.filter(function(x){return hit(x.join(" "))}).map(function(x){return'<li><b>'+hl(x[0])+'</b>: '+hl(x[1])+'</li>'}).join("")};
+ var st=hit(EMV_STATS_TXT)?EMV_STATS:"",r=resHTML(EMV_RES),pr=li(EMV_PRIN),fm=li(EMV_FMT),cn=li(EMV_CON),o=!!TOK.length;
+ if(!st&&!r&&!pr&&!fm&&!cn)return"";
+ return'<div class="emv">'+st+(r?'<div class="res">'+r+'</div>':'')+
+  (pr?det("e-pr","EMV quick revision: 10 option-selection principles",'<ul class="pr">'+pr+'</ul><p class="tip">CATKing revision heuristics, not official SNAP answer rules.</p>',o,true):'')+
+  (fm?det("e-fm","Question formats to practise",'<ul class="pr">'+fm+'</ul><p class="tip">Cetking\'s 5 Action : 3 Policy : 2 Ranking split is its own mock design, not an official SNAP weightage.</p>',o):'')+
+  (cn?det("e-cn","10 concepts reported from SNAP Mock Test 2 (23 Oct 2026)",'<ul class="pr">'+cn+'</ul><p class="tip">Reported by Careers360. Mock-derived preparation insights, not an official syllabus; they appear as tags on the cards below.</p>',o):'')+
+  '</div>';
+}
+function render(){
+ [].forEach.call($("chips").children,function(b){b.classList.toggle("on",b.dataset.s===sec)});
+ var r1=resHTML(RES),r2=resHTML(RES2);
+ $("res").innerHTML=r1;$("res2").innerHTML=r2;$("h-res").style.display=r1?"":"none";$("h-res2").style.display=r2?"":"none";
+ var h="",secs=[R,V,Q,E],tot=T.length*3,dn=0,n=0,nAll=0;
+ T.forEach(function(t,i){for(var j=0;j<3;j++)if(S[i+"_"+j])dn++;if(TOK.length&&match(i))nAll++});
+ secs.forEach(function(s){
+  if(sec!=="All"&&sec!==s)return;
+  var c="";
+  T.forEach(function(t,i){if(t[0]===s&&match(i)){n++;c+=card(t,i)}});
+  var pre=s===E?emvPanel():"";
+  if(c||pre)h+='<h2>'+esc(s)+(s===E?'<span class="new">New in 2026</span>':'')+'</h2>'+pre+(c?'<div class="g">'+c+'</div>':'');
+ });
+ var tip=' Try fewer words or an abbreviation such as DI, LR, RC, SI, EMV.';
+ $("out").innerHTML=h||'<div class="em">No match for “'+esc(qs)+'”'+(sec!=="All"?' in '+esc(LB[sec]):'')+'.'+tip+'</div>';
+ var more=sec!=="All"&&nAll>n?' · '+(nAll-n)+' more in other sections (choose All)':'';
+ $("sc").textContent=TOK.length?n+(n===1?" topic matches":" topics match")+" “"+qs+"”"+more+" · Esc to clear":"";
+ $("pb").style.width=(dn/tot*100)+"%";$("pt").textContent=dn+" of "+tot+" steps done ("+Math.round(dn/tot*100)+"%)";
+}
+$("out").addEventListener("change",function(e){var k=e.target.dataset.k;if(k){S[k]=e.target.checked;save();render()}});
+$("out").addEventListener("click",function(e){var s=e.target.closest&&e.target.closest("summary");if(s&&s.parentNode.dataset.o)OPEN[s.parentNode.dataset.o]=!s.parentNode.open});
+function setQ(v){qs=v.trim();TOK=norm(v).trim().split(/\s+/).filter(Boolean).sort(function(a,b){return b.length-a.length});render()}
+$("q").addEventListener("input",function(){setQ(this.value)});
+$("q").addEventListener("search",function(){setQ(this.value)});
+$("q").addEventListener("keydown",function(e){if(e.key==="Escape"){this.value="";setQ("")}});
+document.addEventListener("keydown",function(e){var a=document.activeElement;if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){e.preventDefault();$("q").focus()}});
+$("q").value="";render();
+</script></body></html>
