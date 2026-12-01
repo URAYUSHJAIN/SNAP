@@ -262,7 +262,7 @@ function emvPanel(){
 }
 function render(){
  [].forEach.call($("chips").children,function(b){b.classList.toggle("on",b.dataset.s===sec)});
- var r1=resHTML(RES),r2=resHTML(RES2);
+ var showRes=sec==="All",r1=showRes?resHTML(RES):"",r2=showRes?resHTML(RES2):"";
  $("res").innerHTML=r1;$("res2").innerHTML=r2;$("h-res").style.display=r1?"":"none";$("h-res2").style.display=r2?"":"none";
  var h="",secs=[R,V,Q,E],tot=T.length*3,dn=0,n=0,nAll=0;
  T.forEach(function(t,i){for(var j=0;j<3;j++)if(S[i+"_"+j])dn++;if(TOK.length&&match(i))nAll++});
